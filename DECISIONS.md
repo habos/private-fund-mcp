@@ -51,3 +51,4 @@ One line per decision: date — decision — why.
 - 2026-11-24 — Golden set against production via `GOLDEN_URL` (opt-in env var, sequential, ≤ 4 req/s, `as_of.form_d` may move forward): 12/12 pass, hand-check 20/20 — reuses the existing vitest suite, no new dependency.
 - 2026-11-25 — `etl.incremental` stops at the first day whose SEC download still fails after the client's retries and keeps the days already done (as_of stops before it); it exits non-zero only if no day was done — nightly run 18 lost 15 finished days to one 504 on a filing.
 - 2026-11-25 — CI pins Python 3.12 in `setup-uv` — the runners had moved to 3.14, and CLAUDE.md's stack is 3.12.
+- 2026-12-15 — MCP Registry listing as a remote-only `server.json` (`io.github.habos/private-fund-mcp`, streamable-http, no packages) published with GitHub auth from Harry's machine — no npm package to maintain, and the GitHub namespace needs no domain; validated with mcp-publisher 1.8.33 against the live registry.

@@ -27,6 +27,8 @@ Both filings are public, but they live in different SEC systems and nobody joins
 
 Every answer comes with its sources (EDGAR accession numbers or the adviser's IAPD page), the date the data is current to, and notes such as "2 feeder funds excluded from totals".
 
+The server is also listed on the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.habos/private-fund-mcp` (metadata in [`server.json`](server.json)), so MCP clients that browse the registry can find it.
+
 ### Tools
 
 | Tool | Ask it for | Input |
@@ -193,6 +195,20 @@ curl https://private-fund-mcp.harry-andrzej-bos.workers.dev/health    # {"ok":tr
 ```
 
 Then put the `/mcp` URL in [Use it in Claude](#use-it-in-claude).
+
+### Publish to the MCP Registry
+
+[`server.json`](server.json) describes the remote endpoint for the [official MCP Registry](https://registry.modelcontextprotocol.io). The registry stores only this metadata; it never calls the Worker on users' behalf. The `io.github.habos/` name is proven by signing in as the `habos` GitHub account, so this runs on the maintainer's machine:
+
+```sh
+brew install mcp-publisher            # or the prebuilt binary from github.com/modelcontextprotocol/registry/releases
+mcp-publisher validate                # from the repo root
+mcp-publisher login github            # device flow: open the URL, enter the code
+mcp-publisher publish
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.habos/private-fund-mcp"
+```
+
+To change the listing (new description, new URL), bump `version` in `server.json` and publish again; a published version can't be edited.
 
 ## Disclaimer
 

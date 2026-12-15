@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.habos/private-fund-mcp",
+  "title": "Private Funds (SEC Form D + Form ADV)",
+  "description": "VC and PE funds and their managers from public SEC Form D and Form ADV filings. Read-only.",
+  "repository": {
+    "url": "https://github.com/habos/private-fund-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/habos/private-fund-mcp",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://private-fund-mcp.harry-andrzej-bos.workers.dev/mcp"
+    }
+  ]
+}
