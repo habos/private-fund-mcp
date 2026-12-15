@@ -208,7 +208,7 @@ mcp-publisher publish
 curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.habos/private-fund-mcp"
 ```
 
-To change the listing (new description, new URL), bump `version` in `server.json` and publish again; a published version can't be edited.
+To change the listing (new description, new URL), bump `version` in `server.json` and publish again.
 
 ## Disclaimer
 
